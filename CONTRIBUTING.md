@@ -89,3 +89,15 @@ Chaque librairie et l'application CLI, ont leurs propres tests.
 - [`prettier`](https://prettier.io/docs/en/options) pour le formatage.
 - [`eslint`](https://eslint.org/docs/latest/use/getting-started) pour le lint.
 - [`lhci-server`](https://github.com/GoogleChrome/lighthouse-ci/tree/main/packages/server) pour le serveur lhci.
+
+## Hooks git
+
+À faire **une fois par clone** (les worktrees partagent les hooks du dépôt principal) :
+
+```bash
+pnpm hooks:install
+```
+
+Installe le hook `post-merge` ([`scripts/git-hooks/post-merge`](./scripts/git-hooks/post-merge)) : après un `git pull` ou un `git merge`, si `pnpm-lock.yaml` a changé, il lance `pnpm install --frozen-lockfile`. Sans lui, `node_modules` peut rester sur d'anciennes versions (ex. Lighthouse 13.3.0 installé alors que le lockfile demande 13.4.1) et les tests tournent sur autre chose que ce qui est publié.
+
+Les hooks déjà présents dans `.git/hooks/` sont conservés : le script ajoute seulement une ligne d'appel.
