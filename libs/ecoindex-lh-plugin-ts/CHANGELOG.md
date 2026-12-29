@@ -1,5 +1,26 @@
 # lighthouse-plugin-ecoindex-core
 
+## 7.5.0
+
+### Minor Changes
+
+- d7253c1: feat: run the Lighthouse GEO category `agentic-browsing` (Lighthouse 13.9+) by default
+  - `agentic-browsing` is added to the default `audit-category` of the CLI and of `runCourses`, and to the `audit-category` types.
+  - New input-file schema 7.5 (schemas are numbered after the lib version that introduces them): `audit-category` accepts `agentic-browsing`. 6.0 is deprecated.
+
+### Patch Changes
+
+- 223fe1b: fix: versioned unpkg `$id` and accurate `audit-category` default in the input-file schema
+  - The schema `$id` points to the version that introduces it (`…core@~7.5.0/input-file/schema.json`) instead of `@latest`.
+  - `audit-category` default and description list every category run by default, not only `lighthouse-plugin-ecoindex-core`.
+  - Schema links in the docs use unpkg only.
+
+- f0a7f35: Remove contributor-only RWEB maintenance instructions from the package README.
+- 75d9ee1: chore: upgrade Lighthouse from 13.4.1 to 13.9.1 and Puppeteer from 25.5.0 to 26.3.0
+  - Lighthouse 13.9.1 depends on `puppeteer-core` ^26.2.0: Puppeteer 26.3.0 aligns the plugin with it.
+  - Node.js 22.19 or later is required (Lighthouse 13.9.1): `engines.node` is now declared in the published packages (`>=22.19`).
+  - Lighthouse CI guide: examples updated (Node 22, `@lhci/cli` 0.18, Lighthouse 13.9.1, Puppeteer 26.3.0, plugin 7.4, `actions/*@v4`, `circleci/browser-tools` 2.4.3).
+
 ## 7.4.2
 
 ### Patch Changes
