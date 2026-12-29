@@ -6,7 +6,7 @@ Format du `input-file.json` [!button size="xs" text="Plus d'informations" icon="
 
 ## CURRENT
 
-- 6.1 : https://lighthouse-ecoindex.greenit.eco/static/schema/6.1/schema.json
+- 7.5 : https://lighthouse-ecoindex.greenit.eco/static/schema/7.5/schema.json
 
 ## DEPRECATED
 
