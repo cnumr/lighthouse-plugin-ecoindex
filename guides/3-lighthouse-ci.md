@@ -60,11 +60,11 @@ jobs:
   lighthouseci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 16
-      - run: npm install && npm install -g @lhci/cli@0.12.x
+          node-version: 22
+      - run: npm install && npm install -g @lhci/cli@0.18.x
       - run: npm run build
       - run: lhci autorun
 ```
@@ -119,11 +119,11 @@ lighthouse:
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@lhci/cli": "^0.14.0", // <-- mettre à jour la version de LHCI avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    "lighthouse": "^10.0.0", // <-- mettre à jour la version de Lighthouse avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    "lighthouse-plugin-ecoindex-core": "^5.0.0", // <-- mettre à jour la version du plugin lighthouse-ecoindex-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    "puppeteer": "^23.3.0", // <-- mettre à jour la version de Puppeteer avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    "puppeteer-core": "^23.3.0" // <-- mettre à jour la version de Puppeteer-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    "@lhci/cli": "^0.18.0", // <-- mettre à jour la version de LHCI avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    "lighthouse": "^13.9.1", // <-- mettre à jour la version de Lighthouse avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    "lighthouse-plugin-ecoindex-core": "^7.4.2", // <-- mettre à jour la version du plugin lighthouse-ecoindex-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    "puppeteer": "^26.3.0", // <-- mettre à jour la version de Puppeteer avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    "puppeteer-core": "^26.3.0" // <-- mettre à jour la version de Puppeteer-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
   }
 }
 ```
@@ -184,18 +184,18 @@ reportFileNames.forEach(report => {
 ```yaml
 version: 2.1
 orbs:
-  browser-tools: circleci/browser-tools@1.2.3
+  browser-tools: circleci/browser-tools@2.4.3
 jobs:
   build:
     docker:
-      - image: cimg/node:16.13-browsers
+      - image: cimg/node:22.19-browsers
     working_directory: ~/your-project
     steps:
       - checkout
-      - browser-tools/install-chrome
+      - browser-tools/install_chrome
       - run: npm install
       - run: npm run build
-      - run: sudo npm install -g @lhci/cli@0.12.x
+      - run: sudo npm install -g @lhci/cli@0.18.x
       - run: lhci autorun
 ```
 
@@ -213,7 +213,7 @@ echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sud
 wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
 
 # Add Node's apt-key
-curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 
 # Install NodeJS and Google Chrome
 sudo apt-get update
@@ -234,7 +234,7 @@ npm run build
 export CHROME_PATH=$(which google-chrome-stable)
 export LHCI_BUILD_CONTEXT__EXTERNAL_BUILD_URL="$BUILD_URL"
 
-npm install -g @lhci/cli@0.12.x
+npm install -g @lhci/cli@0.18.x
 lhci autorun
 ```
 

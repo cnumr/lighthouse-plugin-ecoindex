@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/lighthouse-plugin-ecoindex">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.844122343658">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851880740894">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../static/greenit_icone_intro-alt.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.844122343658" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851880740894" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.844122343658" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851880740894" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.844122343658" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.844122343658" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851880740894" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851880740894" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -526,11 +526,11 @@ jobs:
   lighthouseci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 16
-      - run: npm install &amp;&amp; npm install -g @lhci/cli@0.12.x
+          node-version: 22
+      - run: npm install &amp;&amp; npm install -g @lhci/cli@0.18.x
       - run: npm run build
       - run: lhci autorun</code></pre>
 </doc-codeblock></div>
@@ -582,11 +582,11 @@ lighthouse:
   &quot;author&quot;: &quot;&quot;,
   &quot;license&quot;: &quot;ISC&quot;,
   &quot;dependencies&quot;: {
-    &quot;@lhci/cli&quot;: &quot;^0.14.0&quot;, // &lt;-- mettre à jour la version de LHCI avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    &quot;lighthouse&quot;: &quot;^10.0.0&quot;, // &lt;-- mettre à jour la version de Lighthouse avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    &quot;lighthouse-plugin-ecoindex-core&quot;: &quot;^5.0.0&quot;, // &lt;-- mettre à jour la version du plugin lighthouse-ecoindex-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    &quot;puppeteer&quot;: &quot;^23.3.0&quot;, // &lt;-- mettre à jour la version de Puppeteer avec celles utilisees par les packages de ce plugin lighouse-ecoindex
-    &quot;puppeteer-core&quot;: &quot;^23.3.0&quot; // &lt;-- mettre à jour la version de Puppeteer-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    &quot;@lhci/cli&quot;: &quot;^0.18.0&quot;, // &lt;-- mettre à jour la version de LHCI avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    &quot;lighthouse&quot;: &quot;^13.9.1&quot;, // &lt;-- mettre à jour la version de Lighthouse avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    &quot;lighthouse-plugin-ecoindex-core&quot;: &quot;^7.4.2&quot;, // &lt;-- mettre à jour la version du plugin lighthouse-ecoindex-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    &quot;puppeteer&quot;: &quot;^26.3.0&quot;, // &lt;-- mettre à jour la version de Puppeteer avec celles utilisees par les packages de ce plugin lighouse-ecoindex
+    &quot;puppeteer-core&quot;: &quot;^26.3.0&quot; // &lt;-- mettre à jour la version de Puppeteer-core avec celles utilisees par les packages de ce plugin lighouse-ecoindex
   }
 }</code></pre>
 </doc-codeblock></div>
@@ -828,18 +828,18 @@ reportFileNames.forEach(report =&gt; {
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">version: 2.1
 orbs:
-  browser-tools: circleci/browser-tools@1.2.3
+  browser-tools: circleci/browser-tools@2.4.3
 jobs:
   build:
     docker:
-      - image: cimg/node:16.13-browsers
+      - image: cimg/node:22.19-browsers
     working_directory: ~/your-project
     steps:
       - checkout
-      - browser-tools/install-chrome
+      - browser-tools/install_chrome
       - run: npm install
       - run: npm run build
-      - run: sudo npm install -g @lhci/cli@0.12.x
+      - run: sudo npm install -g @lhci/cli@0.18.x
       - run: lhci autorun</code></pre>
 </doc-codeblock></div>
 </doc-tab>
@@ -856,7 +856,7 @@ echo &quot;deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main&q
 wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
 
 # Add Node's apt-key
-curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 
 # Install NodeJS and Google Chrome
 sudo apt-get update
@@ -875,7 +875,7 @@ npm run build
 export CHROME_PATH=$(which google-chrome-stable)
 export LHCI_BUILD_CONTEXT__EXTERNAL_BUILD_URL=&quot;$BUILD_URL&quot;
 
-npm install -g @lhci/cli@0.12.x
+npm install -g @lhci/cli@0.18.x
 lhci autorun</code></pre>
 </doc-codeblock></div>
 </doc-tab>

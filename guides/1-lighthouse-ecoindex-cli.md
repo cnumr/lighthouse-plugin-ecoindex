@@ -98,7 +98,7 @@ Sert à lancer la collecte des audits Lighthouse et EcoIndex suivant les options
 - `-p, --output-path` : Dossier de sortie.
 - `-s, --puppeteer-script` : Chemin vers un script puppeteer à utiliser pour les mesures (pratique pour les authentifications complexes).
 - `-o, --output` : Rapporteur pour les résultats, supporte plusieurs valeurs. Choix : "json", "html", "statement". ATTENTION : "csv" n'est pas disponible.
-- `-a, --audit-category` : Audit à exécuter, supporte plusieurs valeurs. Available categories: "accessibility", "best-practices", "performance", "seo" and "lighthouse-plugin-ecoindex-core".
+- `-a, --audit-category` : Audit à exécuter, supporte plusieurs valeurs. Catégories disponibles (toutes lancées par défaut) : "accessibility", "best-practices", "performance", "seo", "agentic-browsing" (GEO, Lighthouse 13.9+) et "lighthouse-plugin-ecoindex-core".
 - `--user-agent` : User-Agent à utiliser pour les requêtes.
 - `--auth` : Moyen de s'authentifier pendant les mesures (`--auth.url`, `--auth.user.target`, `--auth.user.value`, etc. voir le tableau plus bas).
 - `--lang` : Langue des rapports générés. Valeurs possibles : `"en"` (anglais), `"fr"` (français). Par défaut : `"en"`.

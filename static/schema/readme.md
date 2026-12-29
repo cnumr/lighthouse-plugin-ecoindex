@@ -6,8 +6,9 @@ Format du `input-file.json` [!button size="xs" text="Plus d'informations" icon="
 
 ## CURRENT
 
-- 6.0 : https://lighthouse-ecoindex.greenit.eco/static/schema/6.0/schema.json
+- 7.5 : https://unpkg.com/lighthouse-plugin-ecoindex-core@~7.5.0/input-file/schema.json
 
 ## DEPRECATED
 
-- 5.1 : https://lighthouse-ecoindex.greenit.eco/static/schema/5.1/schema.json
+- 6.0 : https://unpkg.com/lighthouse-plugin-ecoindex-core@~6.0.0/input-file/schema.json
+- 5.1 : non publié sur unpkg (modèle dans le guide)
