@@ -12,6 +12,13 @@ Le fichier `input-file.json` est un fichier de configuration de mesures de parco
 **Latest Schema (v7.5)**: https://unpkg.com/lighthouse-plugin-ecoindex-core@latest/input-file/schema.json
 !!!
 
+## Versions du schéma
+
+Le schéma change à chaque évolution du format du fichier, et son numéro reprend la version (majeure.mineure) du
+plugin qui l'introduit : le schéma 7.5 est apparu avec `lighthouse-plugin-ecoindex` 7.5.0. Pour toujours valider
+contre la dernière version, utilisez l'URL `@latest` ci-dessus. Pour figer une version X.Y :
+`https://unpkg.com/lighthouse-plugin-ecoindex-core@~X.Y.0/input-file/schema.json`.
+
 ## Version 7.5 [ACTUAL]
 
 `audit-category` accepte `agentic-browsing` (catégorie GEO de Lighthouse 13.9+).

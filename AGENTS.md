@@ -67,6 +67,28 @@ Avant de commencer un travail multi-commit, **proposer** de créer une branche �
 Mettre à jour ce fichier au fil des évolutions : chaque modification significative apportée pendant la branche doit être reflétée dans le changeset.
 Ne jamais lancer `pnpm changeset version` ni `pnpm version` — le bot GitHub gère la publication.
 
+**Schéma `input-file.json`** — les schémas sont dans `docs/static/schema/<X.Y>/` (`schema.json` +
+`input-file.json` modèle). La dernière version est copiée dans `libs/ecoindex-lh-plugin-ts/input-file/schema.json`
+au `postbuild` du core et publiée avec le package.
+
+- Toute modification du format du fichier de configuration (paramètre ajouté, retiré ou renommé, valeur acceptée,
+  valeur par défaut) **crée une nouvelle version de schéma**. Ne jamais modifier une version existante : elle est
+  déjà publiée.
+- Le numéro du schéma suit la version **majeure.mineure de la lib** (groupe `fixed` core/courses/cli) qui
+  l'introduit : 5.1, 6.0, 7.5… C'est la version actuelle des packages + le bump du changeset (un changement de
+  schéma est au moins une mineure). Si une autre release sort avant, renuméroter.
+- URLs : **unpkg uniquement**. Dernière version : `https://unpkg.com/lighthouse-plugin-ecoindex-core@latest/input-file/schema.json`.
+  Version X.Y : `…core@~X.Y.0/input-file/schema.json` (tilde : reste dans la mineure qui contient ce schéma). 5.1
+  n'existe pas sur unpkg (`input-file/` publié depuis 6.0.7) : seul son modèle est affiché dans le guide.
+- Procédure : `cd scripts && ./manage-schema.sh create X.Y`, modifier `docs/static/schema/X.Y/schema.json`, puis
+  `./manage-schema.sh update X.Y`. Vérifier ensuite à la main `docs/guides/20-input-file-json.md` (nouvelle
+  version `[ACTUAL]`, précédente `[DEPRECATED]`) et `docs/static/schema/README.md` : le `update` du script ne
+  les met pas (encore) correctement à jour.
+- Après modification d'un schéma : `pnpm build --force` (le cache Turbo ignore `docs/static/schema/`), et
+  vérifier que `libs/ecoindex-lh-plugin-ts/input-file/schema.json` (commité) est identique au dernier schéma.
+- Une nouvelle valeur d'`audit-category` va aussi dans `ALL_CATEGORIES` (`test/expected-outputs.mjs`) : un test
+  vérifie que le dernier schéma accepte toutes ces catégories.
+
 **Pre-commit** — les checks `format:check`, `typecheck`, `lint`, `typecheck:strict` sont exécutés automatiquement par le hook Claude avant chaque `git commit`.
 
 ## superpowers
