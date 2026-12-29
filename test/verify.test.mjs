@@ -401,7 +401,12 @@ test('D4: md/html missing a course or html referencing a missing asset fails', (
 // ── Scenarios and CLI ──────────────────────────────────────────────
 
 import { spawnSync } from 'node:child_process'
-import { expectedFiles, scenarios, slug } from './expected-outputs.mjs'
+import {
+  ALL_CATEGORIES,
+  expectedFiles,
+  scenarios,
+  slug,
+} from './expected-outputs.mjs'
 
 test('slug matches the courses lib file names', () => {
   assert.equal(slug('Simple Test Page'), 'simple-test-page')
@@ -461,4 +466,20 @@ test('verify-outputs exits 1 on an unknown scenario', () => {
   )
   assert.equal(r.status, 1)
   assert.match(r.stderr, /Unknown scenario/)
+})
+
+// The latest input-file schema (docs/static/schema/<x.y>/) must accept every category the tests request.
+test('latest input-file schema accepts ALL_CATEGORIES', () => {
+  const schemaRoot = path.join(import.meta.dirname, '../docs/static/schema')
+  const latest = fs
+    .readdirSync(schemaRoot)
+    .filter(v => /^\d+\.\d+$/.test(v))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .at(-1)
+  const schema = JSON.parse(
+    fs.readFileSync(path.join(schemaRoot, latest, 'schema.json'), 'utf8'),
+  )
+  const enumValues = schema.properties['audit-category'].items.enum
+  for (const c of ALL_CATEGORIES)
+    assert.ok(enumValues.includes(c), `${latest}: ${c}`)
 })
