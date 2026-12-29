@@ -1,6 +1,6 @@
 # LHEx — lighthouse-plugin-ecoindex
 
-Plugin Lighthouse qui intègre les résultats Ecoindex. Monorepo pnpm · TypeScript · Turbo · Node ≥20 · pnpm 10.
+Plugin Lighthouse qui intègre les résultats Ecoindex. Monorepo pnpm · TypeScript · Turbo · Node ≥22.19 · pnpm 10.
 
 ## Monorepo
 

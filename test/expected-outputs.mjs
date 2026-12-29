@@ -92,7 +92,8 @@ export function expectedFiles(scenario, courses) {
   )
   if (scenario.lhci) {
     return scenario.urls.flatMap(() =>
-      reportFormats.map(f => new RegExp(`^lhr-\\d+\\.${f}$`)),
+      // @lhci/cli >= 0.18: lhr-<timestamp>-<suffix>.<format>
+      reportFormats.map(f => new RegExp(`^lhr-\\d+-\\d+\\.${f}$`)),
     )
   }
   if (!courses) return reportFormats.map(f => `generic.report.${f}`)

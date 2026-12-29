@@ -22,7 +22,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@lhci/cli": "0.15.1",
+    "@lhci/cli": "0.18.0",
     "lighthouse": "13.9.1",
     "lighthouse-plugin-ecoindex-core": "workspace:*"
   },

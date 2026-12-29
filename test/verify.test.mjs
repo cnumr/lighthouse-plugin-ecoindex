@@ -441,6 +441,14 @@ test('expectedFiles derives course reports and statement files', () => {
       .length,
     4,
   )
+  // @lhci/cli >= 0.18 names reports lhr-<timestamp>-<suffix>.<format>
+  const [html, json] = expectedFiles(
+    { formats: ['html', 'json'], lhci: true, urls: [1] },
+    null,
+  )
+  assert.ok(html.test('lhr-1798557445099-302458.html'))
+  assert.ok(json.test('lhr-1798557445099-302458.json'))
+  assert.ok(!html.test('lhr-1798557445099-302458.json'))
 })
 
 test('verify-outputs exits 1 on an unknown scenario', () => {

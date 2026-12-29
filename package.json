@@ -80,7 +80,7 @@
   ],
   "license": "ISC",
   "engines": {
-    "node": ">=20",
+    "node": ">=22.19",
     "pnpm": ">=10"
   },
   "devDependencies": {

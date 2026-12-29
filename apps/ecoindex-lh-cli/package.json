@@ -31,6 +31,9 @@
     "directory": "apps/ecoindex-lh-cli"
   },
   "version": "7.4.2",
+  "engines": {
+    "node": ">=22.19"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "files": [
