@@ -85,7 +85,7 @@ commit**, avec la justification dans le message.
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Une page de `test-pages/` ou en ajoutes une       | `expected-results.json`, `TEST_URLS`, URLs de `.lighthouserc.cjs` et des tests                                                 |
 | Un format ou un fichier de sortie                 | `expectedFiles` dans `expected-outputs.mjs` (+ une règle si contenu neuf)                                                      |
-| Les catégories acceptées (ex. `agentic-browsing`) | `ALL_CATEGORIES` et `audit-category` des tests `test-obj-*.mjs`                                                                |
+| Les catégories acceptées (ex. `agentic-browsing`) | `ALL_CATEGORIES`, `audit-category` des tests `test-obj-*.mjs`, enum du dernier schéma (`docs/static/schema/`)                  |
 | Le calcul Ecoindex ou des seuils                  | `expected-results.json`                                                                                                        |
 | Un champ de la déclaration ou du résumé           | `verify/statement.mjs` / `verify/summary.mjs` + leurs tests                                                                    |
 | La locale ou les options d'un test                | le scénario dans `expected-outputs.mjs`                                                                                        |

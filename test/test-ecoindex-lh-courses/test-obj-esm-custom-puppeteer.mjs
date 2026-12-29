@@ -23,6 +23,7 @@ const cliFlags = {
     'accessibility',
     'best-practices',
     'seo',
+    'agentic-browsing',
     'lighthouse-plugin-ecoindex-core',
   ],
   'extra-header':

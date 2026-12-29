@@ -7,6 +7,7 @@ export const ALL_CATEGORIES = [
   'accessibility',
   'best-practices',
   'seo',
+  'agentic-browsing',
   'lighthouse-plugin-ecoindex-core',
 ]
 
