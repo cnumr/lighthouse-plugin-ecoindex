@@ -231,13 +231,14 @@ Install the versioned git hooks from `scripts/git-hooks/` into the repository ho
 pnpm hooks:install
 ```
 
-Run it once per clone. Worktrees share the hooks of the main repository.
+Run it once per clone, and again after a hook update. Worktrees share the hooks of the main repository.
 
 ### What it does
 
-- For each hook in `scripts/git-hooks/` (currently `post-merge`), appends a call line to `.git/hooks/<hook>`, creating it if needed
-- Keeps existing hooks untouched and is idempotent (the line is added only once)
+- For each hook in `scripts/git-hooks/` (currently `post-merge`), copies its body into `.git/hooks/<hook>` between `# >>> lhex <hook> >>>` markers, creating the file if needed
+- Copies instead of referencing the working-tree file, so a merged branch cannot change what the hook runs
+- Keeps existing hooks untouched and is idempotent (a previous copy is replaced)
 
 ### Hooks
 
-- **post-merge** - After `git pull` / `git merge`, runs `pnpm install --frozen-lockfile` if `pnpm-lock.yaml` changed, so `node_modules` never lags behind the lockfile
+- **post-merge** - After `git pull` / `git merge`, prints a reminder to run `pnpm install --frozen-lockfile` if `pnpm-lock.yaml` changed. It does not run the install itself, so `postinstall` scripts from freshly fetched code never run unattended
