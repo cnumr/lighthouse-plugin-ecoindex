@@ -96,14 +96,3 @@ Les specs et plans sont dans `.superpowers/` (racine du projet), **jamais** dans
 
 - Specs : `.superpowers/specs/`
 - Plans : `.superpowers/plans/`
-
-## graphify
-
-Ce projet a un graphe de connaissance dans `graphify-out/`.
-
-Règles :
-
-- Avant de répondre à des questions d'architecture ou de codebase, lire `graphify-out/GRAPH_REPORT.md`
-- Si `graphify-out/wiki/index.md` existe, le naviguer plutôt que lire les fichiers bruts
-- Pour les questions "comment X est relié à Y", préférer `graphify query "<question>"`, `graphify path "<A>" "<B>"` ou `graphify explain "<concept>"` — ces commandes traversent le graphe au lieu de scanner les fichiers
-- Après avoir modifié des fichiers de code, lancer `graphify update .` pour maintenir le graphe à jour (pas de coût API)
