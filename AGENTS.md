@@ -80,12 +80,11 @@ au `postbuild` du core et publiée avec le package.
 - URLs : **unpkg uniquement**. Dernière version : `https://unpkg.com/lighthouse-plugin-ecoindex-core@latest/input-file/schema.json`.
   Version X.Y : `…core@~X.Y.0/input-file/schema.json` (tilde : reste dans la mineure qui contient ce schéma). 5.1
   n'existe pas sur unpkg (`input-file/` publié depuis 6.0.7) : seul son modèle est affiché dans le guide.
-- Procédure : `cd scripts && ./manage-schema.sh create X.Y`, modifier `docs/static/schema/X.Y/schema.json`, puis
-  `./manage-schema.sh update X.Y`. Vérifier ensuite à la main `docs/guides/20-input-file-json.md` (nouvelle
-  version `[ACTUAL]`, précédente `[DEPRECATED]`) et `docs/static/schema/README.md` : le `update` du script ne
-  les met pas (encore) correctement à jour.
-- Après modification d'un schéma : `pnpm build --force` (le cache Turbo ignore `docs/static/schema/`), et
-  vérifier que `libs/ecoindex-lh-plugin-ts/input-file/schema.json` (commité) est identique au dernier schéma.
+- Procédure : `pnpm schema:create` (défaut : mineure suivante de la lib, sinon `pnpm schema:create X.Y`), modifier
+  `docs/static/schema/X.Y/schema.json` (le `$id` versionné est déjà posé), puis `pnpm schema:update` : guide,
+  index `docs/static/schema/README.md` et copie `libs/ecoindex-lh-plugin-ts/input-file/schema.json` (commitée).
+  Ajouter à la main dans le guide une note sur ce qui change. Détails : [`scripts/README.md`](scripts/README.md).
+- `test/schema.test.mjs` vérifie les `$id`, les URLs et sections des docs, la copie du package et le script.
 - Une nouvelle valeur d'`audit-category` va aussi dans `ALL_CATEGORIES` (`test/expected-outputs.mjs`) : un test
   vérifie que le dernier schéma accepte toutes ces catégories.
 

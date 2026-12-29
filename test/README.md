@@ -24,6 +24,7 @@ Les pages testées sont servies par `test-pages/` (`http://localhost:3000/<page>
 | `verify-outputs.mjs <scenario>`    | CLI : applique toutes les règles, affiche tous les échecs, code 1 si au moins un         |
 | `verify/*.mjs`                     | Vérificateurs purs `(données, attentes) → failures[]`, une famille de règles par fichier |
 | `verify.test.mjs`                  | Tests unitaires des vérificateurs (fixtures minimales, sans navigateur)                  |
+| `schema.test.mjs`                  | Versions du schéma `input-file.json` : `$id`, docs, copie du package, `manage-schema.sh` |
 
 Lancer une vérification à la main, après un `pnpm test` :
 

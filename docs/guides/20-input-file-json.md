@@ -29,13 +29,15 @@ contre la dernière version, utilisez l'URL `@latest` ci-dessus. Pour figer une 
 
 ## Version 6.0 [DEPRECATED]
 
+**Schema**: https://unpkg.com/lighthouse-plugin-ecoindex-core@~6.0.0/input-file/schema.json
+
 ==- Modèle de fichier JSON
 :::code source="../../docs/static/schema/6.0/input-file.json" :::
 ===
 
 ## Version 5.1 [DEPRECATED]
 
-**Schema**: https://unpkg.com/lighthouse-plugin-ecoindex-core@^5.1.0/input-file/schema.json
+Non publié sur unpkg : seul le modèle est disponible.
 
 ==- Modèle de fichier JSON
 :::code source="../../docs/static/schema/5.1/input-file.json" :::

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://unpkg.com/lighthouse-plugin-ecoindex-core@latest/input-file/schema.json",
+  "$id": "https://unpkg.com/lighthouse-plugin-ecoindex-core@~7.5.0/input-file/schema.json",
   "type": "object",
   "default": {},
   "title": "lighthouse-plugin-ecoindex Schema",
@@ -39,7 +39,14 @@
     },
     "audit-category": {
       "type": "array",
-      "default": ["lighthouse-plugin-ecoindex-core"],
+      "default": [
+        "performance",
+        "seo",
+        "accessibility",
+        "best-practices",
+        "agentic-browsing",
+        "lighthouse-plugin-ecoindex-core"
+      ],
       "title": "The audit-category Schema",
       "items": {
         "type": "string",
@@ -55,7 +62,7 @@
         ]
       },
       "examples": [["lighthouse-plugin-ecoindex-core"]],
-      "description": "The audit category to run. Default is \"lighthouse-plugin-ecoindex-core\"."
+      "description": "The audit categories to run. Default is every category."
     },
     "output": {
       "type": "array",
