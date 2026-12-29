@@ -8,7 +8,7 @@
     "pretest": "rimraf ./.lighthouseci",
     "test": "pnpm test:collect && pnpm verify && echo 'Test Done! 🚀'",
     "test:collect": "lhci collect",
-    "verify": "node ../test-pages/verify-results.js ./.lighthouseci",
+    "verify": "node ../verify-outputs.mjs plugin-core",
     "lhci": "lhci",
     "lhci:upload": "dotenv -- sh -c 'lhci upload --serverBaseUrl=http://localhost:9001 --token=$LHCI_TOKEN'",
     "build": "echo \"No build because this is test project\"",

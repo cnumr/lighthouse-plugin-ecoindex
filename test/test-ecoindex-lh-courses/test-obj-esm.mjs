@@ -20,8 +20,14 @@ const cliFlags = {
   // auditCategory: ['accessibility', 'lighthouse-plugin-ecoindex-core'],
   exportPath: resolve(__dirname, './reports/obj'),
   lang: 'fr',
-  output: ['html'],
-  'audit-category': ['accessibility', 'lighthouse-plugin-ecoindex-core'],
+  output: ['html', 'json'],
+  'audit-category': [
+    'performance',
+    'accessibility',
+    'best-practices',
+    'seo',
+    'lighthouse-plugin-ecoindex-core',
+  ],
   'extra-header':
     '{"Cookie":"monster=blue","x-men":"wolverine","Authorization":"Basic c3BpZTpFaXBzRXJnb1N1bTQyJA=="}',
   'user-agent': 'random',
@@ -33,7 +39,10 @@ try {
 
   // Verify results
   console.log('🔍 Verifying results...\n')
-  execSync(`node verify-all.mjs obj`, { stdio: 'inherit', cwd: __dirname })
+  execSync(`node ../verify-outputs.mjs courses-obj`, {
+    stdio: 'inherit',
+    cwd: __dirname,
+  })
 } catch (error) {
   console.error('Error running courses:', error)
   process.exit(1)
