@@ -189,3 +189,19 @@ valide passe et qu'un cas cassé échoue avec un message explicite. Il est lanc�
 - Chaque règle a au moins un test unitaire qui la fait échouer.
 - Casser volontairement une sortie (supprimer la déclaration, changer la locale, lancer avec
   un `node_modules` périmé) fait échouer `pnpm test` avec un message qui nomme le problème.
+
+## Écarts constatés à l'implémentation
+
+- Le résumé s'écrit dans `summary/report.json` (+ `summary/best-practices.report.{json,md}`),
+  pas `summary.report.json`, et seulement si la sortie `json` est demandée.
+- LHCI n'écrit pas de `links.json` dans `.lighthouseci/` (upload non configuré).
+- LHCI embarque **son propre Lighthouse** (13.2.0 via `@lhci/cli` 0.15.1) : version (L1) et
+  catégories (L4) de `plugin-core` sont résolues depuis `@lhci/cli`, pas depuis le projet.
+- `verify-results.js` n'est pas refactoré mais **supprimé** (L7 le remplace), tout comme
+  `test-ecoindex-lh-courses/verify-all.mjs`.
+- `test-sequencially.sh` ignorait les codes de sortie de `turbo test` : `pnpm test` était
+  vert même en échec. Chaque package lance désormais `|| status=1`, et le script sort en 1
+  à la fin.
+- `date` de la déclaration : fourni par l'appelant via `cliFlags.generationDate` (CLI,
+  EcoindexApp). Le test `test-file-esm.mjs` appelle `runCourses` directement, il le passe
+  donc lui-même. La lib n'est pas modifiée (choix de conception assumé).

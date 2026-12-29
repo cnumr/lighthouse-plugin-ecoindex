@@ -152,13 +152,17 @@ pnpm test
 
 ### What it does
 
-1. Starts the test server globally (for the entire session)
-2. Runs tests for each test project:
+1. Builds `lighthouse-plugin-ecoindex-courses` and its dependencies (core)
+2. Runs the fast unit tests (fail early): `node --test test/*.test.mjs` (audit regressions and
+   output verifiers) and the courses templates tests (`test:unit`)
+3. Starts the test server globally (for the entire session)
+4. Runs tests for each test project; each one verifies its outputs with
+   `test/verify-outputs.mjs <scenario>` (see [`test/README.md`](../test/README.md)):
    - `@ecoindex-lh-test/courses` (installs browser first)
    - `@ecoindex-lh-test/plugin-core`
    - `@ecoindex-lh-test/cli`
    - `@ecoindex-lh-test/test-org-thegreenwebfoundation-api`
-3. Stops the test server at the end
+5. Stops the test server, then exits `1` if any project failed (all projects run anyway)
 
 ### Test Server Management
 

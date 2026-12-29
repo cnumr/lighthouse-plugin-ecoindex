@@ -49,6 +49,13 @@ Ordre obligatoire :
 
 Le serveur de test est démarré/arrêté automatiquement par le script.
 
+Chaque sortie générée est vérifiée par `test/verify-outputs.mjs <scenario>` : `pnpm test` est vert ou rouge
+sans validation humaine. Voir [`test/README.md`](test/README.md).
+
+**Règle** : toute modification de `libs/` ou `apps/` qui change une sortie (fichier, champ, catégorie,
+valeur) met à jour dans le même commit `test/expected-outputs.mjs`, `test/test-pages/expected-results.json`
+et `test/README.md`. Un changement d'attente est justifié dans le message de commit.
+
 ## Conventions
 
 **Git** — toujours sur une branche `feat/...` ou `fix/...`. Jamais directement sur `main`.

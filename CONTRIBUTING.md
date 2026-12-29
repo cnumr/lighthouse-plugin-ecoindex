@@ -81,6 +81,10 @@ Elle utilise la librairie `libs/ecoindex-lh-courses | lighthouse-plugin-ecoindex
 
 Chaque librairie et l'application CLI, ont leurs propres tests.
 
+`pnpm test` vérifie automatiquement toutes les sorties générées (rapports, résumé, déclaration
+environnementale) : pas de validation manuelle des HTML. Scénarios, règles et maintenance :
+[`test/README.md`](test/README.md).
+
 ## Les outils de développement
 
 - [`pnpm`](https://pnpm.io/pnpm-workspace_yaml) pour le monorepo et les workspaces ;
