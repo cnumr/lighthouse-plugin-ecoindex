@@ -10,6 +10,7 @@ All scripts are located in the `scripts/` directory:
 - **update-lighthouse.sh** - Update Lighthouse version across packages
 - **update-puppeteer.sh** - Update Puppeteer version across packages
 - **test-sequencially.sh** - Run all tests sequentially with server management
+- **install-git-hooks.sh** - Install versioned git hooks from `scripts/git-hooks/`
 
 ---
 
@@ -211,3 +212,26 @@ Used by:
 - LHCI (`plugin-core`) - Via `.lighthouserc.cjs` startServerCommand
 
 **Note:** `@ecoindex-lh-test/plugin-core` uses LHCI which manages the server automatically.
+
+---
+
+## install-git-hooks.sh
+
+Install the versioned git hooks from `scripts/git-hooks/` into the repository hooks directory.
+
+### Usage
+
+```bash
+pnpm hooks:install
+```
+
+Run it once per clone. Worktrees share the hooks of the main repository.
+
+### What it does
+
+- For each hook in `scripts/git-hooks/` (currently `post-merge`), appends a call line to `.git/hooks/<hook>`, creating it if needed
+- Keeps existing hooks untouched and is idempotent (the line is added only once)
+
+### Hooks
+
+- **post-merge** - After `git pull` / `git merge`, runs `pnpm install --frozen-lockfile` if `pnpm-lock.yaml` changed, so `node_modules` never lags behind the lockfile

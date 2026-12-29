@@ -105,3 +105,15 @@ pnpm refs:update
 # Version spécifique du référentiel
 pnpm refs:update:version -- 2.0.0
 ```
+
+## Hooks git
+
+À faire **une fois par clone** (les worktrees partagent les hooks du dépôt principal) :
+
+```bash
+pnpm hooks:install
+```
+
+Installe le hook `post-merge` ([`scripts/git-hooks/post-merge`](./scripts/git-hooks/post-merge)) : après un `git pull` ou un `git merge`, si `pnpm-lock.yaml` a changé, il lance `pnpm install --frozen-lockfile`. Sans lui, `node_modules` peut rester sur d'anciennes versions (ex. Lighthouse 13.3.0 installé alors que le lockfile demande 13.4.1) et les tests tournent sur autre chose que ce qui est publié.
+
+Les hooks déjà présents dans `.git/hooks/` sont conservés : le script ajoute seulement une ligne d'appel.

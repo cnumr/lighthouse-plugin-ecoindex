@@ -38,6 +38,7 @@
     "clean:dist": "find . -maxdepth 3 -iname 'dist' | xargs rm -rf",
     "clean:lighthouseci": "find . -maxdepth 3 -iname '.lighthouseci' | xargs rm -rf",
     "install:husky": "husky",
+    "hooks:install": "sh scripts/install-git-hooks.sh",
     "pnpm:list": "pnpm list --recursive --depth -1",
     "prettier": "prettier --write ./**/*",
     "lint": "turbo run lint",
