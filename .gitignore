@@ -30,7 +30,3 @@ private-*
 
 # claude
 !.claude/settings.json
-
-# graphify
-graphify-*
-.graphifyignore

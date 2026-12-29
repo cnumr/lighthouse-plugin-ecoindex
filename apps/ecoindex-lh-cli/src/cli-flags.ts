@@ -133,6 +133,7 @@ function collectCommand(yargs: Yargs.Argv) {
         'seo',
         'accessibility',
         'best-practices',
+        'agentic-browsing',
         'lighthouse-plugin-ecoindex-core',
       ],
       description: 'Audit to run, supports multiple values.',

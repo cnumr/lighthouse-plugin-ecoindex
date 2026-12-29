@@ -38,6 +38,7 @@
     "clean:dist": "find . -maxdepth 3 -iname 'dist' | xargs rm -rf",
     "clean:lighthouseci": "find . -maxdepth 3 -iname '.lighthouseci' | xargs rm -rf",
     "install:husky": "husky",
+    "hooks:install": "sh scripts/install-git-hooks.sh",
     "pnpm:list": "pnpm list --recursive --depth -1",
     "prettier": "prettier --write ./**/*",
     "lint": "turbo run lint",
@@ -80,7 +81,7 @@
   ],
   "license": "ISC",
   "engines": {
-    "node": ">=20",
+    "node": ">=22.19",
     "pnpm": ">=10"
   },
   "devDependencies": {
@@ -101,7 +102,7 @@
     "overrides": {
       "postcss": "^8.5.14",
       "fast-uri": "^3.1.2",
-      "@lhci/cli>lighthouse": "13.2.0"
+      "@lhci/cli>lighthouse": "13.9.1"
     }
   }
 }

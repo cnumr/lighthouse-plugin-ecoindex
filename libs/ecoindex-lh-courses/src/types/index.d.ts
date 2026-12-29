@@ -15,6 +15,7 @@ export interface CliFlags {
         | 'best-practices'
         | 'performance'
         | 'seo'
+        | 'agentic-browsing'
         | 'lighthouse-plugin-ecoindex-core'
       )[]
   'user-agent'?: never | string
@@ -50,6 +51,7 @@ export interface JSONFile {
         | 'best-practices'
         | 'performance'
         | 'seo'
+        | 'agentic-browsing'
         | 'lighthouse-plugin-ecoindex-core'
       )[]
   output: never | ('statement' | 'json' | 'html')[]

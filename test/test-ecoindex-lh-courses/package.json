@@ -30,11 +30,11 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "lighthouse": "13.4.1",
+    "lighthouse": "13.9.1",
     "lighthouse-plugin-ecoindex-core": "workspace:*",
     "lighthouse-plugin-ecoindex-courses": "workspace:*",
-    "puppeteer": "25.5.0",
-    "puppeteer-core": "25.5.0"
+    "puppeteer": "26.3.0",
+    "puppeteer-core": "26.3.0"
   },
   "devDependencies": {
     "rimraf": "^6.0.1"

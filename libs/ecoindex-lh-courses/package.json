@@ -31,6 +31,9 @@
     "directory": "libs/ecoindex-lh-courses"
   },
   "version": "7.4.2",
+  "engines": {
+    "node": ">=22.19"
+  },
   "main": "dist/run.js",
   "types": "dist/types/index.d.ts",
   "type": "module",
@@ -81,11 +84,11 @@
   "dependencies": {
     "@puppeteer/browsers": "3.0.4",
     "ecoindex": "^2.0.1",
-    "lighthouse": "13.4.1",
+    "lighthouse": "13.9.1",
     "lighthouse-plugin-ecoindex-core": "workspace:*",
     "log-symbols": "4.1.0",
-    "puppeteer": "25.5.0",
-    "puppeteer-core": "25.5.0",
+    "puppeteer": "26.3.0",
+    "puppeteer-core": "26.3.0",
     "slugify": "^1.6.6"
   },
   "devDependencies": {

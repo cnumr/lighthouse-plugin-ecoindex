@@ -306,6 +306,7 @@ async function runCourses(cliFlags: CliFlags) {
       'seo',
       'accessibility',
       'best-practices',
+      'agentic-browsing',
       'lighthouse-plugin-ecoindex-core',
     ]
 

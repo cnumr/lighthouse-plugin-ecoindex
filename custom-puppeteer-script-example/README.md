@@ -9,6 +9,14 @@ Suivant votre contexte, il peut être nécessaire de réaliser des audits de sit
 > - Hors des pages d'authentification, les pages doivent être utilisée avec les scénarios de mesure de parcours standards `startEcoindexPageMesure(page, session)` et `endEcoindexPageMesure(flow)`.
 >   !!!
 
+## Installation
+
+```shell
+pnpm install
+```
+
+L'installation de Puppeteer télécharge Chrome dans `~/.cache/puppeteer`. pnpm 10 bloque par défaut les scripts d'installation des dépendances : le fichier `pnpm-workspace.yaml` de ce dossier autorise celui de Puppeteer (`allowBuilds`). Si Chrome est absent, l'installer avec `npx puppeteer browsers install chrome`.
+
 ## Utilisation
 
 ### Utilisation en ligne de commande

@@ -31,6 +31,9 @@
     "directory": "libs/ecoindex-lh-plugin-ts"
   },
   "version": "7.4.2",
+  "engines": {
+    "node": ">=22.19"
+  },
   "type": "module",
   "main": "dist/plugin.js",
   "types": "dist/plugin.d.ts",
@@ -69,11 +72,11 @@
   },
   "dependencies": {
     "ecoindex": "^2.0.1",
-    "lighthouse": "13.4.1",
+    "lighthouse": "13.9.1",
     "lighthouse-logger": "^2.0.1",
     "lodash.round": "^4.0.4",
     "log-symbols": "4.1.0",
-    "puppeteer-core": "25.5.0"
+    "puppeteer-core": "26.3.0"
   },
   "devDependencies": {
     "@dual-bundle/import-meta-resolve": "^4.1.0",

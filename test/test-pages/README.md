@@ -99,22 +99,13 @@ pnpm --filter @ecoindex-lh-test/cli test
 # Automatically verifies after generation
 ```
 
-**Manual verification** is also possible:
+**Manual verification** is also possible (from `test/`, after a test run):
 
 ```bash
-# Scan a directory (automatically finds latest timestamped subdir)
-node verify-results.js ../test-ecoindex-lh-plugin-ts/.lighthouseci
-
-# Or for CLI/Courses reports
-node verify-results.js ../test-ecoindex-lh-cli/reports/file
+node verify-outputs.mjs plugin-core   # or cli-file, cli-url, courses-file, courses-obj, courses-obj-puppeteer
 ```
 
-The script automatically:
-
-- Finds the latest timestamped subdirectory
-- Identifies test pages from LHR URLs
-- Compares actual vs expected results
-- Exits with error code if verification fails
+Scenarios, rules and maintenance: see [`../README.md`](../README.md).
 
 ## 📊 Expected Results
 
@@ -151,12 +142,9 @@ The test pages are integrated into **all test projects** with automatic verifica
 - Reports: `reports/file/<timestamp>/` or `reports/<timestamp>/`
 - Verification: Automatic after generation
 
-All projects use the same `verify-results.js` script that:
-
-- Finds the latest timestamped subdirectory automatically
-- Detects test pages from LHR URLs
-- Compares against `expected-results.json`
-- Fails tests if results don't match
+All projects call `test/verify-outputs.mjs <scenario>`, which checks files, Lighthouse
+reports, HTML, summary and statement, and compares each page against `expected-results.json`
+(see [`../README.md`](../README.md)).
 
 ## 📝 Notes
 

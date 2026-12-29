@@ -17,5 +17,10 @@ pnpm --filter @ecoindex-lh-test/plugin-core add lighthouse@${LIGHTHOUSE_VERSION}
 pnpm --filter @ecoindex-lh-test/courses add lighthouse@${LIGHTHOUSE_VERSION} -E
 pnpm --filter @ecoindex-lh-test/cli add lighthouse@${LIGHTHOUSE_VERSION} -E
 
-echo "✅ Lighthouse updated to ${LIGHTHOUSE_VERSION}"
+# LHCI must run the same Lighthouse as the plugin (fr locale, default categories)
+RESOLVED_VERSION=$(node -p "require('./libs/ecoindex-lh-plugin-ts/package.json').dependencies.lighthouse")
+npm pkg set "pnpm.overrides.@lhci/cli>lighthouse=${RESOLVED_VERSION}"
+pnpm install
+
+echo "✅ Lighthouse updated to ${RESOLVED_VERSION} (and the @lhci/cli override)"
 echo "💡 Don't forget to rebuild: pnpm build"

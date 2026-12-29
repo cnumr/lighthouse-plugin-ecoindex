@@ -10,76 +10,63 @@ All scripts are located in the `scripts/` directory:
 - **update-lighthouse.sh** - Update Lighthouse version across packages
 - **update-puppeteer.sh** - Update Puppeteer version across packages
 - **test-sequencially.sh** - Run all tests sequentially with server management
+- **install-git-hooks.sh** - Install versioned git hooks from `scripts/git-hooks/`
 
 ---
 
 ## manage-schema.sh
 
-Manage schema versions for the project.
+Manage the `input-file.json` schema versions (`docs/static/schema/X.Y/`). Runs from any directory.
+
+A schema is numbered after the lib version (major.minor) that introduces it: schema 7.5 ships with 7.5.0.
+Any change to the config file format creates a new schema version; a published version is never edited.
 
 ### Usage
 
 ```bash
-# Create a new schema version
-./scripts/manage-schema.sh create 7.0
+# Create a new schema version (default X.Y: next minor of lighthouse-plugin-ecoindex-core)
+pnpm schema:create          # or ./scripts/manage-schema.sh create [X.Y]
 
-# Update all references to a schema version
-./scripts/manage-schema.sh update 6.0
+# Make the latest schema [ACTUAL] in the docs
+pnpm schema:update          # or ./scripts/manage-schema.sh update
 ```
 
 ### What it does
 
 **Create command:**
 
-1. Creates a new directory `docs/static/schema/X.Y/`
-2. Copies `schema.json` and `input-file.json` from the latest version
-3. Prepares the schema for publishing to unpkg
+1. Refuses a version that exists or is older than the latest schema
+2. Copies `schema.json` and `input-file.json` from the latest version into `docs/static/schema/X.Y/`
+3. Sets `$id` to `https://unpkg.com/lighthouse-plugin-ecoindex-core@~X.Y.0/input-file/schema.json`
 
-**Update command:**
+**Update command** (idempotent):
 
-1. Updates all `$schema` references in test files
-2. Updates documentation in `docs/guides/20-input-file-json.md`
-3. Sets the new version as [ACTUAL] and marks previous as [DEPRECATED]
+1. `docs/guides/20-input-file-json.md`: latest version in the "Latest Schema" banner, new `[ACTUAL]` section,
+   previous version `[DEPRECATED]` with its unpkg URL
+2. `docs/static/schema/README.md`: CURRENT and DEPRECATED lists
+3. Copies the latest schema to `libs/ecoindex-lh-plugin-ts/input-file/schema.json` (also done at the core
+   `postbuild`; Turbo rebuilds the core when `docs/static/schema/` changes)
 
 ### Workflow
 
-When creating a new schema version:
-
 ```bash
-# 1. Create the new version
-./scripts/manage-schema.sh create 7.0
-
-# 2. Review and update the schema if needed
-vim docs/static/schema/7.0/schema.json
-
-# 3. Update all references to use the new version
-./scripts/manage-schema.sh update 7.0
-
-# 4. Build and test
-pnpm --filter lighthouse-plugin-ecoindex-core build
-
-# 5. Publish to npm
-pnpm publish
+pnpm schema:create                        # 1. create X.Y
+vim docs/static/schema/X.Y/schema.json    # 2. change the format
+pnpm schema:update                        # 3. docs + package copy
+# 4. add a note on what changed in the new section of docs/guides/20-input-file-json.md
+pnpm build && pnpm test                   # 5. test/schema.test.mjs checks $id, docs and package copy
 ```
 
-### Schema Structure
+### Schema URLs (unpkg only)
 
-The schema is published to unpkg at:
-
-```
-https://unpkg.com/lighthouse-plugin-ecoindex-core@latest/input-file/schema.json
-```
-
-This URL is used for:
-
-- Autocomplete in IDEs
-- JSON schema validation
-- Documentation references
+- Latest: `https://unpkg.com/lighthouse-plugin-ecoindex-core@latest/input-file/schema.json` (IDE autocomplete,
+  `$schema` of `input-file.json`)
+- Version X.Y: `https://unpkg.com/lighthouse-plugin-ecoindex-core@~X.Y.0/input-file/schema.json`
+- 5.1 is not on unpkg (`input-file/` published since core 6.0.7): only its model is shown in the guide.
 
 ### Requirements
 
-- Bash
-- sed (should be available on macOS and Linux)
+- Bash, awk, sed, Node
 
 ---
 
@@ -106,6 +93,10 @@ Updates `lighthouse` dependency in:
 - All test packages (`@ecoindex-lh-test/*`)
 
 Uses `pnpm --filter` to update each package individually.
+
+Then sets the root pnpm override `@lhci/cli>lighthouse` to the same version and runs `pnpm install`, so
+Lighthouse CI uses the plugin's Lighthouse (fr locale, default categories). `test/dependencies.test.mjs`
+fails if the override and the plugin's Lighthouse differ.
 
 **Note:** Always specify a version to avoid conflicts. Avoid using `latest` in production.
 
@@ -152,13 +143,17 @@ pnpm test
 
 ### What it does
 
-1. Starts the test server globally (for the entire session)
-2. Runs tests for each test project:
+1. Builds `lighthouse-plugin-ecoindex-courses` and its dependencies (core)
+2. Runs the fast unit tests (fail early): `node --test test/*.test.mjs` (audit regressions and
+   output verifiers) and the courses templates tests (`test:unit`)
+3. Starts the test server globally (for the entire session)
+4. Runs tests for each test project; each one verifies its outputs with
+   `test/verify-outputs.mjs <scenario>` (see [`test/README.md`](../test/README.md)):
    - `@ecoindex-lh-test/courses` (installs browser first)
    - `@ecoindex-lh-test/plugin-core`
    - `@ecoindex-lh-test/cli`
    - `@ecoindex-lh-test/test-org-thegreenwebfoundation-api`
-3. Stops the test server at the end
+5. Stops the test server, then exits `1` if any project failed (all projects run anyway)
 
 ### Test Server Management
 
@@ -217,3 +212,27 @@ Used by:
 - LHCI (`plugin-core`) - Via `.lighthouserc.cjs` startServerCommand
 
 **Note:** `@ecoindex-lh-test/plugin-core` uses LHCI which manages the server automatically.
+
+---
+
+## install-git-hooks.sh
+
+Install the versioned git hooks from `scripts/git-hooks/` into the repository hooks directory.
+
+### Usage
+
+```bash
+pnpm hooks:install
+```
+
+Run it once per clone, and again after a hook update. Worktrees share the hooks of the main repository.
+
+### What it does
+
+- For each hook in `scripts/git-hooks/` (currently `post-merge`), copies its body into `.git/hooks/<hook>` between `# >>> lhex <hook> >>>` markers, creating the file if needed
+- Copies instead of referencing the working-tree file, so a merged branch cannot change what the hook runs
+- Keeps existing hooks untouched and is idempotent (a previous copy is replaced)
+
+### Hooks
+
+- **post-merge** - After `git pull` / `git merge`, prints a reminder to run `pnpm install --frozen-lockfile` if `pnpm-lock.yaml` changed. It does not run the install itself, so `postinstall` scripts from freshly fetched code never run unattended

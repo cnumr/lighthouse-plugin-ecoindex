@@ -1,0 +1,8 @@
+#!/bin/sh
+# Remind to reinstall dependencies after `git pull` / `git merge` when pnpm-lock.yaml changed,
+# so node_modules never lags behind the lockfile. Only prints: never runs code from the merge.
+# Installed by: pnpm hooks:install (scripts/install-git-hooks.sh)
+
+if git diff --name-only ORIG_HEAD HEAD 2>/dev/null | grep -qx 'pnpm-lock.yaml'; then
+  echo '📦 pnpm-lock.yaml changed → run: pnpm install --frozen-lockfile'
+fi

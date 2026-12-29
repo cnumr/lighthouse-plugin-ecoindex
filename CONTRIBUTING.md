@@ -81,6 +81,10 @@ Elle utilise la librairie `libs/ecoindex-lh-courses | lighthouse-plugin-ecoindex
 
 Chaque librairie et l'application CLI, ont leurs propres tests.
 
+`pnpm test` vérifie automatiquement toutes les sorties générées (rapports, résumé, déclaration
+environnementale) : pas de validation manuelle des HTML. Scénarios, règles et maintenance :
+[`test/README.md`](test/README.md).
+
 ## Les outils de développement
 
 - [`pnpm`](https://pnpm.io/pnpm-workspace_yaml) pour le monorepo et les workspaces ;
@@ -101,3 +105,17 @@ pnpm refs:update
 # Version spécifique du référentiel
 pnpm refs:update:version -- 2.0.0
 ```
+
+## Hooks git
+
+À faire **une fois par clone** (les worktrees partagent les hooks du dépôt principal) :
+
+```bash
+pnpm hooks:install
+```
+
+Installe le hook `post-merge` ([`scripts/git-hooks/post-merge`](./scripts/git-hooks/post-merge)) : après un `git pull` ou un `git merge`, si `pnpm-lock.yaml` a changé, il affiche un rappel de lancer `pnpm install --frozen-lockfile`. Sans ce rappel, `node_modules` peut rester sur d'anciennes versions (ex. Lighthouse 13.3.0 installé alors que le lockfile demande 13.4.1) et les tests tournent sur autre chose que ce qui est publié.
+
+Le hook n'exécute rien lui-même, par sécurité : une installation automatique lancerait les scripts `postinstall` d'une branche que l'on vient juste de récupérer. Pour la même raison, son contenu est **copié** dans `.git/hooks/` au moment de l'installation : une branche mergée ne peut pas modifier ce qui s'exécute. Relancer `pnpm hooks:install` après une mise à jour d'un hook.
+
+Les hooks déjà présents dans `.git/hooks/` sont conservés.

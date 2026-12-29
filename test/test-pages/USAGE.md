@@ -97,17 +97,10 @@ lighthouse http://localhost:3000/simple --plugin=lighthouse-plugin-ecoindex-core
 
 ## ✅ Verification Script
 
-Verify that results match expectations:
+Results are verified by `test/verify-outputs.mjs` (see [`../README.md`](../README.md)):
 
 ```bash
-node verify-results.js <lhr-file-path> <page-key>
-
-# Examples
-node verify-results.js .lighthouseci/url-simple.lhr.json simple
-node verify-results.js .lighthouseci/url-svg.lhr.json svg
-node verify-results.js .lighthouseci/url-shadow-dom.lhr.json shadow-dom
-node verify-results.js .lighthouseci/url-svg-shadow-dom.lhr.json svg-shadow-dom
-node verify-results.js .lighthouseci/url-complex.lhr.json complex
+cd test && node verify-outputs.mjs plugin-core
 ```
 
 ## ⚙️ LHCI Configuration
