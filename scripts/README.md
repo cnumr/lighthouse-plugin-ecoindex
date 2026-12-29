@@ -107,6 +107,10 @@ Updates `lighthouse` dependency in:
 
 Uses `pnpm --filter` to update each package individually.
 
+Then sets the root pnpm override `@lhci/cli>lighthouse` to the same version and runs `pnpm install`, so
+Lighthouse CI uses the plugin's Lighthouse (fr locale, default categories). `test/dependencies.test.mjs`
+fails if the override and the plugin's Lighthouse differ.
+
 **Note:** Always specify a version to avoid conflicts. Avoid using `latest` in production.
 
 ---

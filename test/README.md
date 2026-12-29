@@ -81,16 +81,16 @@ Un échec s'affiche `[règle] fichier: message`.
 **Toute évolution de `libs/` ou `apps/` qui change une sortie met à jour les attentes dans le même
 commit**, avec la justification dans le message.
 
-| Si tu modifies…                                   | Mets à jour                                                                                                 |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Une page de `test-pages/` ou en ajoutes une       | `expected-results.json`, `TEST_URLS`, URLs de `.lighthouserc.cjs` et des tests                              |
-| Un format ou un fichier de sortie                 | `expectedFiles` dans `expected-outputs.mjs` (+ une règle si contenu neuf)                                   |
-| Les catégories acceptées (ex. `agentic-browsing`) | `ALL_CATEGORIES` et `audit-category` des tests `test-obj-*.mjs`                                             |
-| Le calcul Ecoindex ou des seuils                  | `expected-results.json`                                                                                     |
-| Un champ de la déclaration ou du résumé           | `verify/statement.mjs` / `verify/summary.mjs` + leurs tests                                                 |
-| La locale ou les options d'un test                | le scénario dans `expected-outputs.mjs`                                                                     |
-| La version de Lighthouse                          | l'override `@lhci/cli>lighthouse` du `package.json` racine ; si L1 échoue, `pnpm install --frozen-lockfile` |
-| La version de `@lhci/cli`                         | rien : l'override impose le Lighthouse du projet                                                            |
+| Si tu modifies…                                   | Mets à jour                                                                                                                    |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Une page de `test-pages/` ou en ajoutes une       | `expected-results.json`, `TEST_URLS`, URLs de `.lighthouserc.cjs` et des tests                                                 |
+| Un format ou un fichier de sortie                 | `expectedFiles` dans `expected-outputs.mjs` (+ une règle si contenu neuf)                                                      |
+| Les catégories acceptées (ex. `agentic-browsing`) | `ALL_CATEGORIES` et `audit-category` des tests `test-obj-*.mjs`                                                                |
+| Le calcul Ecoindex ou des seuils                  | `expected-results.json`                                                                                                        |
+| Un champ de la déclaration ou du résumé           | `verify/statement.mjs` / `verify/summary.mjs` + leurs tests                                                                    |
+| La locale ou les options d'un test                | le scénario dans `expected-outputs.mjs`                                                                                        |
+| La version de Lighthouse                          | `pnpm update:lighthouse` (met aussi à jour l'override `@lhci/cli>lighthouse`) ; si L1 échoue, `pnpm install --frozen-lockfile` |
+| La version de `@lhci/cli`                         | rien : l'override impose le Lighthouse du projet                                                                               |
 
 ### Ajouter un scénario
 
