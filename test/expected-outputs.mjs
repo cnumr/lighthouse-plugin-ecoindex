@@ -63,7 +63,7 @@ export const scenarios = {
     locale: 'en',
     formats: ['html', 'json'],
   },
-  // LHCI runs its own bundled Lighthouse (`@lhci/cli` dependency), with
+  // LHCI runs the project's Lighthouse (root override `@lhci/cli>lighthouse`), with
   // `extends: 'lighthouse:default'`: categories = that Lighthouse's defaults + ecoindex.
   'plugin-core': {
     pkg: 'test-ecoindex-lh-plugin-ts',
@@ -72,7 +72,6 @@ export const scenarios = {
     locale: 'fr',
     formats: ['html', 'json'],
     lhci: true,
-    lighthouseFrom: '@lhci/cli',
   },
 }
 

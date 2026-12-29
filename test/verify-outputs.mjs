@@ -39,11 +39,7 @@ const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 
 /** The Lighthouse that actually produced the reports (L1) and its default config. */
 function lighthouseOf() {
-  let require = createRequire(path.join(pkgDir, 'package.json'))
-  if (scenario.lighthouseFrom)
-    require = createRequire(
-      require.resolve(`${scenario.lighthouseFrom}/package.json`),
-    )
+  const require = createRequire(path.join(pkgDir, 'package.json'))
   const pkgJson = require.resolve('lighthouse/package.json')
   return { version: readJson(pkgJson).version, root: path.dirname(pkgJson) }
 }
