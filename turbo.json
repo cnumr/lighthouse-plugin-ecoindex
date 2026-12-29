@@ -17,7 +17,7 @@
     "build": {
       "outputLogs": "new-only",
       "inputs": ["src/**"],
-      "dependsOn": ["^lint", "^prebuild", "^build"],
+      "dependsOn": ["^lint", "^build"],
       "outputs": ["dist/**"]
     },
     "test": {
