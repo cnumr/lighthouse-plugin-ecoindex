@@ -69,7 +69,7 @@
   },
   "dependencies": {
     "ecoindex": "^2.0.1",
-    "lighthouse": "13.4.1",
+    "lighthouse": "13.9.1",
     "lighthouse-logger": "^2.0.1",
     "lodash.round": "^4.0.4",
     "log-symbols": "4.1.0",
